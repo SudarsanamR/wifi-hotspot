@@ -111,11 +111,22 @@ jobs:
           cp build/wifi-hotspot_*_all.deb apt-repo/pool/main/
 
           cd apt-repo
-          dpkg-scanpackages --multiversion pool/ > dists/stable/main/binary-all/Packages
-          gzip -k dists/stable/main/binary-all/Packages
+          ARCHES="amd64 arm64 armhf i386"
+          for a in $ARCHES; do
+            mkdir -p "dists/stable/main/binary-$a"
+            dpkg-scanpackages --multiversion pool/ > "dists/stable/main/binary-$a/Packages"
+            gzip -kf "dists/stable/main/binary-$a/Packages"
+          done
+          rm -rf dists/stable/main/binary-all
 
           cd dists/stable
-          apt-ftparchive release . > Release
+          apt-ftparchive \
+            -o APT::FTPArchive::Release::Suite=stable \
+            -o APT::FTPArchive::Release::Codename=stable \
+            -o APT::FTPArchive::Release::Components=main \
+            -o APT::FTPArchive::Release::Architectures="$ARCHES" \
+            release . > /tmp/Release
+          mv /tmp/Release Release
           gpg --batch --yes --armor --detach-sign -o Release.gpg Release
           gpg --batch --yes --armor --clearsign  -o InRelease  Release
           cd ../..
