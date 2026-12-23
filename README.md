@@ -85,3 +85,7 @@ sudo ./uninstall.sh --purge  # deletes settings and the saved password too
 
 ## License
 MIT, see LICENSE.
+
+## APT update error after v1.1.3
+
+APT repo metadata fixed. If `apt update` reports a changed `Suite`/`Codename`, run `sudo apt update --allow-releaseinfo-change` once.
