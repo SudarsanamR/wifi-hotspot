@@ -1,0 +1,20 @@
+Package: wifi-hotspot
+Version: 1.1.3-1
+Architecture: all
+Maintainer: Sudarsanam R <sudarsanam2006@gmail.com>
+Depends: hostapd, dnsmasq-base, iw, iproute2, iptables, pkexec, util-linux, python3, python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1, sudo
+Recommends: python3-qrcode, libnotify-bin
+Filename: pool/main/wifi-hotspot_1.1.3-1_all.deb
+Size: 26502
+MD5sum: 836d5a67ba0f0a414fbf9f1c13d1858f
+SHA1: 09afa5e0244fa8373271b1ff04e978f95be20ea9
+SHA256: a7e4dc3388633b4df30aea1e2746ac0fb70a09dc8c8d427718b1ff3e0e4056d6
+Section: net
+Priority: optional
+Homepage: https://github.com/SudarsanamR/wifi-hotspot
+Description: Share Wi-Fi while staying connected (hostapd GUI)
+ A Windows-style Mobile Hotspot for Linux. Creates a virtual access-point
+ interface alongside the existing Wi-Fi connection using hostapd, dnsmasq,
+ and iptables NAT. Features include a GTK4/libadwaita GUI with per-device
+ stats and controls, and a GNOME Quick Settings toggle.
+
